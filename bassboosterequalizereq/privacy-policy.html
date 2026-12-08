@@ -91,7 +91,7 @@
 <header>
   <div class="wrap">
     <a href="../index.html" class="brand">
-      <img src="bassbooster-app-icon.png" alt="Bass Booster &amp; Equalizer EQ" class="brand-mark">
+      <img src="bassboosterequalizereq-app-icon.png" alt="Bass Booster &amp; Equalizer EQ" class="brand-mark">
       <span class="brand-name">Bass Booster &amp; Equalizer EQ</span>
     </a>
     <nav>
@@ -104,7 +104,7 @@
   <div class="wrap">
     <div class="policy-head">
       <h1>Privacy Policy for Bass Booster &amp; Equalizer EQ</h1>
-      <p>Last Updated: December 7, 2026</p>
+      <p>Last Updated: December 8, 2026</p>
     </div>
 
     <section>
@@ -121,26 +121,32 @@
       </ul>
       <h3>b) Optional Microphone Permission (RECORD_AUDIO)</h3>
       <ul>
-        <li>Android requires the RECORD_AUDIO permission for the system Visualizer API to read real-time output frequency data (FFT) used solely to animate the 3D subwoofer cone and 24-band LED spectrum visualizer.</li>
+        <li>Android requires the RECORD_AUDIO permission for the system Visualizer API to read real-time output frequency data (FFT) used solely to animate the 3D subwoofer cone, 24-band LED spectrum visualizer, and music-reactive Edge Light Glow.</li>
         <li>No audio is ever recorded, saved, or shared.</li>
         <li>This permission is strictly optional; if you decline it, the App falls back to a smooth simulated visual animation.</li>
       </ul>
       <h3>c) Local Settings &amp; Preferences (On-Device Storage)</h3>
       <ul>
-        <li>Your app preferences—such as hardware theme (Dark Carbon / Brushed Silver), selected language, 3D gyroscope tilt toggle, system-wide effect fallback toggle, high-volume warning acknowledgment, custom equalizer presets, per-device output profiles (Speaker, Wired, Bluetooth), and daily ad-frequency counters—are stored locally on your device via Android Jetpack DataStore.</li>
+        <li>Your app preferences—such as hardware theme (Dark Carbon / Brushed Silver), selected language, 3D gyroscope tilt toggle, system-wide effect fallback toggle, high-volume warning acknowledgment, custom equalizer presets, per-device output profiles (Speaker, Wired, Bluetooth), Edge Light Glow settings (enabled state, glow style, color palette, edge thickness, glow intensity, motion speed, corner radius, only-while-playing preference, and unlocked styles/palettes), and daily ad-frequency counters—are stored locally on your device via Android Jetpack DataStore.</li>
       </ul>
       <h3>d) Device Motion Sensors</h3>
       <ul>
         <li>If enabled in Settings, the App reads local device motion sensor data (gyroscope/accelerometer) solely to render the 3D hardware panel tilt effect on screen. Motion data is processed in real time on your device and is never stored or transmitted.</li>
       </ul>
-      <h3>e) Usage Analytics &amp; Crash Diagnostics (Firebase)</h3>
+      <h3>e) Optional Screen Overlay (Edge Light Glow)</h3>
+      <ul>
+        <li>If you enable Edge Light Glow and grant Android's "Display over other apps" (SYSTEM_ALERT_WINDOW) permission, the App displays a decorative, music-reactive neon light border around the perimeter of your screen over other apps.</li>
+        <li>The overlay window is strictly non-interactive and touch-transparent: it does not intercept taps or gestures, capture screenshots, read text or content from other apps, or track which apps you open.</li>
+        <li>To show or pause the glow appropriately, the App only checks local screen-on/off state and local audio playback/frequency state on your device. Neither screen state nor overlay rendering data is stored or transmitted.</li>
+      </ul>
+      <h3>f) Usage Analytics &amp; Crash Diagnostics (Firebase)</h3>
       <p>When network access is available and analytics/diagnostics are active, the App uses Google Firebase services:</p>
       <ul>
-        <li><strong>Firebase Analytics:</strong> Collects non-personal app interaction events (such as screen views, preset selections, EQ band mode changes, master power toggles, output route changes, high-volume warning confirmations, and ad load/display outcomes) and standard app/device metadata (e.g., app version, OS version, country/region, and device model).</li>
+        <li><strong>Firebase Analytics:</strong> Collects non-personal app interaction events (such as screen views, preset and Edge Light style/palette unlocks or selections, EQ band mode changes, master power toggles, output route changes, high-volume warning confirmations, and ad load/display outcomes) and standard app/device metadata (e.g., app version, OS version, country/region, and device model).</li>
         <li><strong>Firebase Crashlytics:</strong> Collects crash logs, non-fatal exception reports, and technical audio state context (such as output route, EQ band count, audio session source, and master power state) to help us diagnose bugs and improve stability.</li>
         <li><strong>Firebase Remote Config:</strong> Fetches remote feature configuration flags (including feature and ad display settings) over the internet.</li>
       </ul>
-      <h3>f) Advertising &amp; Consent Management (Google AdMob &amp; UMP)</h3>
+      <h3>g) Advertising &amp; Consent Management (Google AdMob &amp; UMP)</h3>
       <ul>
         <li>The App integrates the Google Mobile Ads SDK (AdMob) and Google User Messaging Platform (UMP). When ads are enabled, AdMob may collect and process device identifiers (such as the Android Advertising ID), IP address, coarse location, and ad interaction data to serve and measure ads in accordance with your consent choices.</li>
         <li>Where required by law (such as in the EEA/UK), the App presents a consent prompt via Google UMP before requesting ads. You can update your consent preferences anytime under Settings &gt; Ad Privacy Choices (when applicable).</li>
@@ -148,13 +154,14 @@
     </section>
 
     <section>
-      <h2>2. Permissions Used By the App</h2>
+      <h2>2. Permissions Used by the App</h2>
       <ul>
         <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Used for Firebase Analytics, Crashlytics, Remote Config, and AdMob / UMP consent requests.</li>
         <li><strong>MODIFY_AUDIO_SETTINGS:</strong> Used to apply audio effects locally on your device.</li>
-        <li><strong>FOREGROUND_SERVICE &amp; FOREGROUND_SERVICE_MEDIA_PLAYBACK:</strong> Keeps the audio effects engine active in the background.</li>
+        <li><strong>FOREGROUND_SERVICE &amp; FOREGROUND_SERVICE_MEDIA_PLAYBACK:</strong> Keeps the audio effects engine and optional Edge Light Glow overlay active in the background.</li>
         <li><strong>POST_NOTIFICATIONS:</strong> Displays the persistent media-effect notification with quick controls (Power ON/OFF and Next Preset).</li>
-        <li><strong>RECORD_AUDIO (Optional):</strong> Used only by Android's Visualizer API for real-time visual spectrum reactivity, with zero audio recording or transmission.</li>
+        <li><strong>RECORD_AUDIO (Optional):</strong> Used only by Android's Visualizer API for real-time visual spectrum and Edge Light Glow reactivity, with zero audio recording or transmission.</li>
+        <li><strong>SYSTEM_ALERT_WINDOW (Optional — "Display over other apps"):</strong> Used exclusively when you turn on Edge Light Glow to render a non-interactive, touch-transparent visual glow along the edges of your screen over other apps. It never captures screen content, reads on-screen information, or intercepts touch input.</li>
       </ul>
     </section>
 
@@ -187,7 +194,7 @@
     <section>
       <h2>6. Your Privacy Rights &amp; Choices</h2>
       <ul>
-        <li>You may revoke the optional RECORD_AUDIO or POST_NOTIFICATIONS permissions at any time in your Android system settings.</li>
+        <li>You may disable Edge Light Glow in the App's Settings or revoke the optional RECORD_AUDIO, POST_NOTIFICATIONS, or SYSTEM_ALERT_WINDOW ("Display over other apps") permissions at any time in your Android system settings.</li>
         <li>Depending on your region, you may manage personalized advertising and consent settings via Settings &gt; Ad Privacy Choices in the App or through your Android device's Google Ads settings.</li>
         <li>You may request information about or deletion of applicable data as provided under GDPR, CCPA/CPRA, or other local privacy laws by contacting us below.</li>
       </ul>
@@ -207,6 +214,7 @@
         <li><strong>Developer / Company:</strong>The Pi Apps</li>
         <li><strong>Email:</strong> <a href="mailto:officialpiapps@gmail.com">officialpiapps@gmail.com</a></li>
         <li><strong>Website:</strong> <a href="https://thepiapps.github.io/" target="_blank" rel="noopener">https://thepiapps.github.io/</a></li>
+        <li><strong>Privacy Policy URL:</strong> <a href="https://thepiapps.github.io/bassboosterequalizereq/privacy-policy.html" target="_blank" rel="noopener">https://thepiapps.github.io/bassboosterequalizereq/privacy-policy.html</a></li>
       </ul>
     </section>
   </div>
